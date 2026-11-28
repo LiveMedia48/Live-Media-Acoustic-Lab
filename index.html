@@ -3,106 +3,99 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d14">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e17">
 <title>Live Media Acoustic Lab</title>
 <style>
 :root{
-  --bg:#090d14;--panel:#111925;--panel2:#151f2d;--line:#263548;
-  --text:#e8eef7;--muted:#8797aa;--blue:#38a8ff;--cyan:#29d9d0;
-  --green:#4bd69b;--orange:#ffad55;--red:#ff6477;
+ --bg:#080d15;--panel:#111b29;--panel2:#0c1521;--line:#26384d;
+ --text:#edf3fa;--muted:#8b9caf;--blue:#35a8ff;--cyan:#28d8ce;
+ --green:#4bd69b;--red:#ff6477;--orange:#ffb45d;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;font-size:14px}
+body{margin:0;background:var(--bg);color:var(--text);font:14px Arial,sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.app{max-width:1800px;margin:auto;padding:16px}
-header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#087bd5,#21d9d0);display:grid;place-items:center;color:#06121c;font-size:20px;font-weight:900}
-.brand h1{font-size:19px;margin:0;letter-spacing:.4px}
-.brand p{font-size:11px;color:var(--muted);margin:4px 0 0}
-.status{font-size:11px;color:var(--green);border:1px solid #245b4b;padding:7px 10px;border-radius:30px}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:#182434;color:var(--text);padding:9px 13px;border-radius:8px;font-weight:600}
+.app{max-width:1800px;margin:auto;padding:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,#087bd5,#20d8ca);display:grid;place-items:center;color:#07121b;font-weight:900;font-size:20px}
+.brand h1{font-size:18px;margin:0;letter-spacing:.5px}
+.brand p{font-size:10px;color:var(--muted);margin:5px 0 0;letter-spacing:1px}
+.status{color:var(--green);border:1px solid #285b4a;padding:7px 10px;border-radius:30px;font-size:10px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.btn{background:#18283b;border:1px solid var(--line);color:var(--text);border-radius:7px;padding:9px 12px;font-size:12px;font-weight:bold}
 .btn.primary{background:#087bd5;border-color:#087bd5;color:white}
-.btn:hover{filter:brightness(1.2)}
-.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;align-items:start}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.panel-head{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
-.panel-head h2{font-size:13px;margin:0;letter-spacing:.5px;text-transform:uppercase}
-.panel-body{padding:14px}
-.section{margin-bottom:18px}
+.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:13px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden;min-width:0}
+.ph{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ph h2{font-size:12px;letter-spacing:.8px;text-transform:uppercase;margin:0}
+.pb{padding:13px}
+.small{font-size:10px;color:var(--muted);line-height:1.5}
+.section{margin-bottom:17px}
 .section:last-child{margin-bottom:0}
-.section-title{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
-.field{margin-bottom:11px}
-.field:last-child{margin-bottom:0}
-.field label{display:flex;justify-content:space-between;gap:8px;color:#aebdce;font-size:12px;margin-bottom:6px}
-.field label output{color:var(--cyan);font-variant-numeric:tabular-nums}
-input[type=number],input[type=text],select{width:100%;background:#0b131e;color:var(--text);border:1px solid #304155;border-radius:7px;padding:9px;outline:none}
-input:focus,select:focus{border-color:var(--blue)}
+.stitle{font-size:10px;color:var(--cyan);font-weight:bold;letter-spacing:1.2px;margin-bottom:9px}
+.field{margin-bottom:10px}
+.field label{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:#aebdd0;margin-bottom:5px}
+.field output{color:var(--cyan)}
+input[type=number],select{width:100%;background:#09131f;color:var(--text);border:1px solid #30435a;border-radius:6px;padding:9px;min-width:0}
 input[type=range]{width:100%;accent-color:var(--blue)}
-select{cursor:pointer}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.tab{padding:12px 8px;border:1px solid var(--line);border-radius:8px;background:#0b131e;color:var(--muted);font-weight:800}
-.tab.active{background:#103457;border-color:var(--blue);color:#fff}
-.note{font-size:11px;color:var(--muted);line-height:1.5;background:#0b131e;padding:9px;border-radius:7px;border-left:2px solid var(--blue)}
-.sub-list{display:grid;gap:7px}
-.sub-card{border:1px solid var(--line);border-radius:8px;padding:9px;background:#0b131e}
-.sub-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.sub-name{font-weight:800;font-size:12px}
-.sub-controls{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.sub-controls label{font-size:10px;color:var(--muted);display:block;margin-bottom:4px}
-.sub-controls input{padding:7px;font-size:12px}
-.check{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px}
+.tab{border:1px solid var(--line);background:#0a1420;color:var(--muted);border-radius:7px;padding:11px 5px;font-size:11px;font-weight:bold}
+.tab.active{border-color:var(--blue);background:#103556;color:white}
+.note{background:#091521;border-left:3px solid var(--blue);padding:9px;border-radius:5px;color:#aebdd0;font-size:10px;line-height:1.55}
+.sub-list{display:grid;gap:8px}
+.sub-card{background:#0b1521;border:1px solid #2a3b50;border-radius:8px;padding:9px}
+.sub-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sub-name{font-size:12px;font-weight:bold}
+.sub-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sub-grid label{display:block;color:var(--muted);font-size:9px;margin-bottom:4px}
+.sub-grid input,.sub-grid select{padding:7px;font-size:11px}
+.check{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:10px}
 .check input{accent-color:var(--blue)}
-.workspace{display:grid;gap:14px;min-width:0}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.metric{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
-.metric span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px}
-.metric strong{display:block;font-size:21px;margin-top:6px;font-variant-numeric:tabular-nums}
-.metric small{color:var(--muted);font-size:10px}
-.visual-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr);gap:14px}
-.canvas-wrap{position:relative;background:#080e17;border-radius:8px;overflow:hidden}
+.workspace{display:grid;gap:13px;min-width:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px}
+.metric span{display:block;color:var(--muted);font-size:9px;letter-spacing:.8px}
+.metric strong{display:block;font-size:20px;margin-top:6px;font-variant-numeric:tabular-nums}
+.metric small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.visuals{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:13px}
+.stack-views{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.viewbox{background:#08111c;border:1px solid #26394e;border-radius:7px;padding:7px;min-width:0}
+.viewtitle{font-size:9px;color:var(--cyan);font-weight:bold;letter-spacing:1px;margin-bottom:5px}
 canvas{display:block;width:100%;height:auto}
+#topView{aspect-ratio:1.55}
+#sideView{aspect-ratio:1.55}
 #heatmap{aspect-ratio:1.5}
-#polar,#response,#phase{aspect-ratio:1.35}
-.legend{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px;margin-top:8px}
-.colorbar{height:8px;border-radius:10px;margin-top:7px;background:linear-gradient(90deg,#162a9b,#168edb,#27d6a2,#f3d64e,#ed4c36)}
-.chart-stack{display:grid;gap:14px}
-.chart-panel .panel-body{padding:10px}
-.chart-panel canvas{width:100%}
-.chart-title{font-size:11px;color:var(--muted);margin:0 0 8px}
+#polar{aspect-ratio:1.25}
+#response,#phase{aspect-ratio:1.5}
+.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:9px;margin-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.colorbar{height:7px;border-radius:8px;background:linear-gradient(90deg,#172c9c,#178ddd,#29d6a3,#f0d64c,#ed4939);margin-top:8px}
+.chart-stack{display:grid;gap:13px}
+.chart-stack .pb{padding:9px}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:620px}
-th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:11px}
-th{color:var(--muted);font-weight:700;text-transform:uppercase}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:9px 7px;text-align:left;border-bottom:1px solid var(--line);font-size:10px}
+th{color:var(--muted);font-size:9px}
 td{font-variant-numeric:tabular-nums}
-.good{color:var(--green)}.warn{color:var(--orange)}
-.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.action-row{display:flex;gap:8px;flex-wrap:wrap}
-.small{font-size:10px;color:var(--muted);line-height:1.5}
-.footer{text-align:center;color:#637489;font-size:10px;padding:14px}
-.hidden{display:none!important}
-@media(max-width:1000px){
- .layout{grid-template-columns:300px minmax(0,1fr)}
- .visual-grid{grid-template-columns:1fr}
-}
+.good{color:var(--green)}.bad{color:var(--red)}
+.footer{text-align:center;color:#63758a;font-size:9px;padding:16px}
+@media(max-width:1050px){.layout{grid-template-columns:290px minmax(0,1fr)}.visuals{grid-template-columns:1fr}}
 @media(max-width:700px){
- .app{padding:9px}
- header{align-items:flex-start}
- .brand h1{font-size:16px}
- .status{display:none}
- .layout{grid-template-columns:1fr}
+ .app{padding:8px}.layout{grid-template-columns:1fr}
+ .brand h1{font-size:15px}.brand p{font-size:8px}
+ .status{display:none}.actions{width:100%}.actions .btn{flex:1}
  .metrics{grid-template-columns:repeat(2,1fr)}
- .metric strong{font-size:19px}
- .bottom-grid{grid-template-columns:1fr}
- .panel-body{padding:11px}
- #heatmap{aspect-ratio:1.12}
- .toolbar{width:100%}
- .toolbar .btn{flex:1}
+ .metric strong{font-size:18px}
+ .visuals,.bottom{grid-template-columns:1fr}
+ .stack-views{grid-template-columns:1fr 1fr}
+ .pb{padding:10px}
+ #heatmap{aspect-ratio:1.15}
 }
+@media(max-width:380px){.stack-views{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -110,23 +103,23 @@ td{font-variant-numeric:tabular-nums}
 <header>
  <div class="brand">
   <div class="logo">LM</div>
-  <div><h1>LIVE MEDIA ACOUSTIC LAB</h1><p>PROFESSIONAL SUBWOOFER ARRAY DESIGN & ANALYSIS</p></div>
+  <div><h1>LIVE MEDIA ACOUSTIC LAB</h1><p>PROFESSIONAL SUBWOOFER ARRAY DESIGN</p></div>
  </div>
- <div class="status">● SIMULATION ENGINE READY</div>
- <div class="toolbar">
-  <button class="btn" id="resetBtn">Reset</button>
-  <button class="btn" id="saveBtn">Save Setup</button>
-  <button class="btn" id="loadBtn">Load Setup</button>
-  <button class="btn primary" id="exportBtn">Export Report</button>
+ <div class="status">● LIVE SIMULATION</div>
+ <div class="actions">
+  <button class="btn" id="reset">RESET</button>
+  <button class="btn" id="save">SAVE</button>
+  <button class="btn" id="load">LOAD</button>
+  <button class="btn primary" id="export">EXPORT CSV</button>
  </div>
 </header>
 
 <div class="layout">
 <aside class="panel">
- <div class="panel-head"><h2>Array Configuration</h2><span class="small">01 / SETUP</span></div>
- <div class="panel-body">
+ <div class="ph"><h2>Array Control</h2><span class="small">SYSTEM 01</span></div>
+ <div class="pb">
   <div class="section">
-   <div class="section-title">Array Type</div>
+   <div class="stitle">ARRAY CONFIGURATION</div>
    <div class="tabs">
     <button class="tab active" data-mode="endfire">END-FIRE</button>
     <button class="tab" data-mode="cardioid">CARDIOID</button>
@@ -134,113 +127,138 @@ td{font-variant-numeric:tabular-nums}
   </div>
 
   <div class="section">
-   <div class="section-title">System Parameters</div>
+   <div class="stitle">PHYSICAL ARRANGEMENT</div>
+   <div class="field">
+    <label>Cabinet Arrangement</label>
+    <select id="layout">
+     <option value="horizontal">Horizontal Line Stack</option>
+     <option value="vertical">Vertical Stack</option>
+    </select>
+   </div>
+   <div class="field">
+    <label>Number of Subwoofers</label>
+    <select id="count">
+     <option value="2">2 Subs</option><option value="3">3 Subs</option>
+     <option value="4" selected>4 Subs</option><option value="5">5 Subs</option>
+     <option value="6">6 Subs</option>
+    </select>
+   </div>
+   <div class="field">
+    <label>Cabinet Spacing <output id="spacingOut">1.00 m</output></label>
+    <input id="spacing" type="range" min=".1" max="3" step=".05" value="1">
+   </div>
+   <div class="note" id="layoutNote">Horizontal Line Stack: cabinets are placed side-by-side across the stage. Each cabinet can face the audience or the rear independently.</div>
+  </div>
+
+  <div class="section">
+   <div class="stitle">ACOUSTIC PARAMETERS</div>
    <div class="row2">
-    <div class="field"><label>Subwoofers</label>
-     <select id="count">
-      <option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option>
-     </select>
-    </div>
-    <div class="field"><label>Frequency <output id="freqOut">65 Hz</output></label>
-     <input id="freq" type="number" min="20" max="200" step="1" value="65">
-    </div>
+    <div class="field"><label>Frequency (Hz)</label><input id="freq" type="number" min="20" max="200" value="65"></div>
+    <div class="field"><label>Sound Speed</label><input id="speed" type="number" min="300" max="360" value="343"></div>
    </div>
-   <div class="field"><label>Sound Speed <output id="speedOut">343 m/s</output></label>
-    <input id="speed" type="number" min="300" max="360" value="343">
-   </div>
-   <div class="field"><label>Simulation Range <output id="rangeOut">30 m</output></label>
+   <div class="field">
+    <label>Audience Range <output id="rangeOut">30 m</output></label>
     <input id="range" type="range" min="10" max="100" step="5" value="30">
    </div>
-   <div class="field"><label>Cabinet Spacing <output id="spacingOut">1.00 m</output></label>
-    <input id="spacing" type="range" min="0.1" max="3" step="0.05" value="1">
-   </div>
-   <div class="field"><label>Display Resolution</label>
-    <select id="resolution"><option value="70">Fast</option><option value="100" selected>Standard</option><option value="140">High</option></select>
-   </div>
-   <div class="note" id="modeNote">End-Fire: cabinets arranged rear-to-front along the audience axis. Electronic delay is progressively applied toward the front to align forward arrivals.</div>
-  </div>
-
-  <div class="section">
-   <div class="section-title">DSP / Processing</div>
    <div class="row2">
-    <div class="field"><label>Master Gain (dB)</label><input id="master" type="number" value="0" min="-24" max="12" step="0.5"></div>
     <div class="field"><label>Reference SPL (dB)</label><input id="reference" type="number" value="100" min="70" max="140"></div>
+    <div class="field"><label>Master Gain (dB)</label><input id="master" type="number" value="0" min="-24" max="12" step=".5"></div>
    </div>
-   <label class="check"><input id="ground" type="checkbox"> Include idealized ground reflection</label>
-   <div class="small" style="margin-top:7px">Ground reflection is an idealized image-source approximation, not a site-specific ground model.</div>
+   <label class="check"><input type="checkbox" id="ground"> Idealized ground reflection</label>
   </div>
 
   <div class="section">
-   <div class="section-title">Individual Cabinet DSP</div>
-   <div class="sub-list" id="subList"></div>
+   <div class="stitle">INDIVIDUAL CABINET CONTROL</div>
+   <div class="small" style="margin-bottom:8px">Change direction, position, delay, polarity and gain independently. Changes update the display immediately.</div>
+   <div class="sub-list" id="subs"></div>
   </div>
   <div class="section">
-   <div class="section-title">Actions</div>
-   <div class="action-row">
-    <button class="btn primary" id="applyBtn">Recalculate</button>
-    <button class="btn" id="copyBtn">Copy DSP Delays</button>
-   </div>
+   <div class="stitle">SIMULATION QUALITY</div>
+   <select id="quality">
+    <option value="65">Fast</option><option value="90" selected>Standard</option><option value="120">High</option>
+   </select>
   </div>
+  <div class="note">The acoustic model uses coherent point-source pressure summation. Cabinet direction is shown physically; it is not treated as a measured cabinet directivity response.</div>
  </div>
 </aside>
 
 <main class="workspace">
  <div class="metrics">
-  <div class="metric"><span>Forward SPL</span><strong id="forward">-- dB</strong><small>At reference distance</small></div>
-  <div class="metric"><span>Rear Rejection</span><strong id="rejection">-- dB</strong><small>Front vs rear axis</small></div>
-  <div class="metric"><span>Wavelength</span><strong id="wavelength">-- m</strong><small>At selected frequency</small></div>
-  <div class="metric"><span>Array Delay Span</span><strong id="delaySpan">-- ms</strong><small>DSP delay range</small></div>
+  <div class="metric"><span>FORWARD LEVEL</span><strong id="forward">--</strong><small>Relative estimate</small></div>
+  <div class="metric"><span>REAR REJECTION</span><strong id="rejection">--</strong><small>Front / rear axis</small></div>
+  <div class="metric"><span>WAVELENGTH</span><strong id="wavelength">--</strong><small>At selected frequency</small></div>
+  <div class="metric"><span>DELAY SPAN</span><strong id="delaySpan">--</strong><small>Across cabinets</small></div>
  </div>
 
- <div class="visual-grid">
+ <div class="visuals">
   <section class="panel">
-   <div class="panel-head"><h2>Acoustic Coverage Map</h2><span class="small">RELATIVE PRESSURE / dB</span></div>
-   <div class="panel-body">
-    <div class="canvas-wrap"><canvas id="heatmap" width="900" height="600"></canvas></div>
-    <div class="colorbar"></div>
-    <div class="legend"><span>Low pressure</span><span>Relative level</span><span>High pressure</span></div>
-    <p class="small">Top view. Audience direction is +X. The displayed field is calculated from coherent complex pressure summation.</p>
+   <div class="ph"><h2>Physical Cabinet Layout</h2><span class="small">LIVE CABINET VIEW</span></div>
+   <div class="pb">
+    <div class="stack-views">
+     <div class="viewbox">
+      <div class="viewtitle">TOP VIEW · PLAN</div>
+      <canvas id="topView" width="600" height="390"></canvas>
+     </div>
+     <div class="viewbox">
+      <div class="viewtitle">SIDE VIEW · ELEVATION</div>
+      <canvas id="sideView" width="600" height="390"></canvas>
+     </div>
+    </div>
+    <div class="legend">
+     <span><i class="dot" style="background:#168edb"></i>Front-facing</span>
+     <span><i class="dot" style="background:#bd435a"></i>Rear-facing</span>
+     <span>Arrow = acoustic face direction</span>
+    </div>
+    <div class="note" style="margin-top:10px">Top View shows actual cabinet footprints and orientation. Vertical Stack is shown in Side View as individual cabinets stacked one above another. Select each cabinet's direction in Individual Cabinet Control.</div>
    </div>
   </section>
+
   <div class="chart-stack">
-   <section class="panel chart-panel">
-    <div class="panel-head"><h2>Polar Response</h2></div>
-    <div class="panel-body"><canvas id="polar" width="520" height="390"></canvas></div>
+   <section class="panel">
+    <div class="ph"><h2>Acoustic Coverage</h2><span class="small">RELATIVE PRESSURE</span></div>
+    <div class="pb">
+     <canvas id="heatmap" width="720" height="480"></canvas>
+     <div class="colorbar"></div>
+     <div class="legend"><span>Lower</span><span>Relative pressure</span><span>Higher</span></div>
+    </div>
    </section>
-   <section class="panel chart-panel">
-    <div class="panel-head"><h2>Frequency Response</h2></div>
-    <div class="panel-body"><canvas id="response" width="520" height="300"></canvas></div>
+   <section class="panel">
+    <div class="ph"><h2>Polar Response</h2></div>
+    <div class="pb"><canvas id="polar" width="600" height="470"></canvas></div>
    </section>
   </div>
  </div>
 
- <div class="bottom-grid">
-  <section class="panel chart-panel">
-   <div class="panel-head"><h2>Phase Response</h2></div>
-   <div class="panel-body"><canvas id="phase" width="600" height="330"></canvas></div>
+ <div class="bottom">
+  <section class="panel">
+   <div class="ph"><h2>Frequency Response</h2></div>
+   <div class="pb"><canvas id="response" width="700" height="420"></canvas></div>
   </section>
   <section class="panel">
-   <div class="panel-head"><h2>Cabinet DSP Output</h2><span class="small">CALCULATED SETTINGS</span></div>
-   <div class="panel-body">
-    <div class="table-wrap">
-     <table><thead><tr><th>Cabinet</th><th>Position X</th><th>Position Y</th><th>Delay</th><th>Polarity</th><th>Gain</th></tr></thead>
-     <tbody id="dspTable"></tbody></table>
-    </div>
-    <p class="small">Delay values are relative to the earliest DSP output in the current array. Confirm polarity and timing with measurement software and the actual loudspeaker system.</p>
-   </div>
+   <div class="ph"><h2>Phase Response</h2></div>
+   <div class="pb"><canvas id="phase" width="700" height="420"></canvas></div>
   </section>
  </div>
 
  <section class="panel">
-  <div class="panel-head"><h2>Array Performance Analysis</h2><span class="small">FAR-FIELD AXIAL ESTIMATE</span></div>
-  <div class="panel-body">
+  <div class="ph"><h2>DSP Output Table</h2><button class="btn" id="copy">COPY DSP</button></div>
+  <div class="pb">
+   <div class="table-wrap">
+    <table><thead><tr><th>Cabinet</th><th>X</th><th>Y</th><th>Z</th><th>Direction</th><th>Delay</th><th>Polarity</th><th>Gain</th></tr></thead>
+    <tbody id="dsp"></tbody></table>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <div class="ph"><h2>Engineering Analysis</h2><span class="small">MODEL INFORMATION</span></div>
+  <div class="pb">
    <div class="row2">
-    <div><div class="section-title">Forward axis</div><div id="frontInfo" class="small">--</div></div>
-    <div><div class="section-title">Rear axis</div><div id="rearInfo" class="small">--</div></div>
+    <div><div class="stitle">FORWARD AXIS</div><div class="small" id="frontInfo">--</div></div>
+    <div><div class="stitle">REAR AXIS</div><div class="small" id="rearInfo">--</div></div>
    </div>
    <div style="height:12px"></div>
-   <div class="section-title">Engineering Notes</div>
-   <div id="engineeringNotes" class="note">Calculating array behaviour...</div>
+   <div class="note" id="engineering">--</div>
   </div>
  </section>
 </main>
@@ -250,172 +268,291 @@ td{font-variant-numeric:tabular-nums}
 
 <script>
 "use strict";
-
-const $ = id => document.getElementById(id);
-const state = {
- mode:"endfire", count:4, freq:65, speed:343, range:30,
- spacing:1, resolution:100, master:0, reference:100, ground:false,
- subs:[]
-};
-const TAU=Math.PI*2;
+const $=id=>document.getElementById(id);
+const TAU=2*Math.PI;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const db20=v=>20*Math.log10(Math.max(v,1e-9));
-const rad=d=>d*Math.PI/180;
+const db=v=>20*Math.log10(Math.max(v,1e-10));
+const rad=v=>v*Math.PI/180;
 
-function initSubs(){
- state.subs=Array.from({length:state.count},(_,i)=>({
-  x:0,y:0,delay:0,polarity:1,gain:0,mute:false
- }));
- applyPreset();
+const state={
+ mode:"endfire",layout:"horizontal",count:4,spacing:1,
+ freq:65,speed:343,range:30,reference:100,master:0,
+ ground:false,quality:90,subs:[]
+};
+
+function newSub(i){
+ return {x:0,y:0,z:0,facing:1,delay:0,polarity:1,gain:0,mute:false};
 }
-function applyPreset(){
- const n=state.count,d=state.spacing,c=state.speed,f=state.freq;
- if(state.mode==="endfire"){
-  state.subs.forEach((s,i)=>{
-   s.x=i*d;s.y=0;s.delay=(i*d/c)*1000;
-   s.polarity=1;s.gain=0;s.mute=false;
-  });
- }else{
-  const frontCount=Math.ceil(n/2),rearCount=Math.floor(n/2);
-  const separation=Math.min(d, c/(4*f));
-  state.subs.forEach((s,i)=>{
-   if(i<frontCount){
-    const offset=i-(frontCount-1)/2;
-    s.x=0;s.y=offset*.75;s.delay=0;s.polarity=1;
-   }else{
-    const j=i-frontCount,offset=j-(rearCount-1)/2;
-    s.x=-separation;s.y=offset*.75;
-    s.delay=(separation/c)*1000;s.polarity=-1;
-   }
-   s.gain=0;s.mute=false;
-  });
- }
+
+function defaultFacing(i,n){
+ if(n===2)return i===1?-1:1;
+ if(n===3)return i===1?-1:1;
+ if(n===4)return i===1||i===2?-1:1;
+ if(n===5)return i===2?-1:1;
+ return i===2||i===3?-1:1;
 }
-function buildSubControls(){
- const root=$("subList");root.innerHTML="";
+
+function makeSubs(){
+ state.subs=Array.from({length:state.count},(_,i)=>newSub(i));
+ applyGeometry(true);
+}
+
+function applyGeometry(setDefaults=false){
+ const n=state.count,d=state.spacing,c=state.speed;
  state.subs.forEach((s,i)=>{
-  const el=document.createElement("div");el.className="sub-card";
-  el.innerHTML=`
-   <div class="sub-top"><span class="sub-name">SUB ${String(i+1).padStart(2,"0")}</span>
-    <label class="check"><input type="checkbox" data-i="${i}" data-k="mute" ${s.mute?"checked":""}> Mute</label>
+  if(setDefaults){
+   s.facing=state.mode==="cardioid"?defaultFacing(i,n):1;
+   s.polarity=1;s.gain=0;s.mute=false;
+  }
+  if(state.mode==="endfire"){
+   s.x=i*d;s.y=0;s.z=state.layout==="vertical"?i*.65:0;
+   s.facing=1;
+   s.polarity=1;
+   s.delay=i*d/c*1000;
+  }else if(state.layout==="vertical"){
+   s.x=0;s.y=0;s.z=i*d;
+  }else{
+   s.x=0;s.y=(i-(n-1)/2)*d;s.z=0;
+  }
+ });
+}
+
+function readMain(){
+ state.count=+$("count").value;
+ state.spacing=+$("spacing").value;
+ state.freq=clamp(+$("freq").value||65,20,200);
+ state.speed=clamp(+$("speed").value||343,300,360);
+ state.range=+$("range").value;
+ state.reference=+$("reference").value||100;
+ state.master=+$("master").value||0;
+ state.ground=$("ground").checked;
+ state.quality=+$("quality").value;
+ state.layout=$("layout").value;
+}
+
+function sync(){
+ $("count").value=state.count;
+ $("spacing").value=state.spacing;
+ $("freq").value=state.freq;
+ $("speed").value=state.speed;
+ $("range").value=state.range;
+ $("reference").value=state.reference;
+ $("master").value=state.master;
+ $("ground").checked=state.ground;
+ $("quality").value=state.quality;
+ $("layout").value=state.layout;
+ $("spacingOut").textContent=state.spacing.toFixed(2)+" m";
+ $("rangeOut").textContent=state.range+" m";
+ $("layoutNote").textContent=state.layout==="vertical"
+ ?"Vertical Stack: cabinets are stacked one above another. Side View shows their individual height positions. Top View shows their common footprint."
+ :"Horizontal Line Stack: cabinets are arranged in one line across the stage. Each Sub can face the audience or the rear independently.";
+ document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===state.mode));
+}
+
+function buildControls(){
+ const root=$("subs");root.innerHTML="";
+ state.subs.forEach((s,i)=>{
+  const card=document.createElement("div");
+  card.className="sub-card";
+  card.innerHTML=`
+   <div class="sub-top">
+    <span class="sub-name">SUB ${String(i+1).padStart(2,"0")}</span>
+    <label class="check"><input type="checkbox" data-i="${i}" data-k="mute" ${s.mute?"checked":""}> MUTE</label>
    </div>
-   <div class="sub-controls">
+   <div class="field">
+    <label>Cabinet Direction</label>
+    <select data-i="${i}" data-k="facing">
+     <option value="1" ${s.facing===1?"selected":""}>FRONT → AUDIENCE</option>
+     <option value="-1" ${s.facing===-1?"selected":""}>REAR ← BACK</option>
+    </select>
+   </div>
+   <div class="sub-grid">
     <div><label>X POSITION (m)</label><input type="number" step=".05" data-i="${i}" data-k="x" value="${s.x.toFixed(2)}"></div>
     <div><label>Y POSITION (m)</label><input type="number" step=".05" data-i="${i}" data-k="y" value="${s.y.toFixed(2)}"></div>
+    <div><label>Z HEIGHT (m)</label><input type="number" step=".05" data-i="${i}" data-k="z" value="${s.z.toFixed(2)}"></div>
     <div><label>DELAY (ms)</label><input type="number" min="0" max="100" step=".01" data-i="${i}" data-k="delay" value="${s.delay.toFixed(3)}"></div>
+    <div><label>POLARITY</label><select data-i="${i}" data-k="polarity"><option value="1" ${s.polarity===1?"selected":""}>NORMAL (+)</option><option value="-1" ${s.polarity===-1?"selected":""}>INVERT (-)</option></select></div>
     <div><label>GAIN (dB)</label><input type="number" min="-24" max="12" step=".5" data-i="${i}" data-k="gain" value="${s.gain}"></div>
-    <div><label>POLARITY</label><select data-i="${i}" data-k="polarity"><option value="1" ${s.polarity===1?"selected":""}>Normal (+)</option><option value="-1" ${s.polarity===-1?"selected":""}>Invert (-)</option></select></div>
    </div>`;
-  root.appendChild(el);
+  root.appendChild(card);
  });
  root.querySelectorAll("[data-k]").forEach(el=>{
-  el.addEventListener("change",()=>{
-   const i=+el.dataset.i,k=el.dataset.k;
-   state.subs[i][k]=k==="mute"?el.checked:(k==="polarity"?+el.value:+el.value);
-   calculate();
-  });
+  el.addEventListener("input",editSub);
+  el.addEventListener("change",editSub);
  });
 }
-function syncInputs(){
- $("count").value=state.count;$("freq").value=state.freq;$("speed").value=state.speed;
- $("range").value=state.range;$("spacing").value=state.spacing;
- $("resolution").value=state.resolution;$("master").value=state.master;
- $("reference").value=state.reference;$("ground").checked=state.ground;
- $("freqOut").textContent=state.freq+" Hz";$("speedOut").textContent=state.speed+" m/s";
- $("rangeOut").textContent=state.range+" m";$("spacingOut").textContent=state.spacing.toFixed(2)+" m";
- $("spacing").max=state.mode==="endfire"?"3":"3";
- $("modeNote").textContent=state.mode==="endfire"
- ? "End-Fire: cabinets are arranged rear-to-front along +X. DSP delay increases toward the front to align forward arrivals."
- : "Cardioid: front and rear rows use separate polarity and delay. This is a starting geometry; optimize spacing and DSP for the target frequency and verify with measurement.";
- document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.mode===state.mode));
+
+function editSub(e){
+ const el=e.target,i=+el.dataset.i,k=el.dataset.k;
+ state.subs[i][k]=k==="mute"?el.checked:+el.value;
+ render();
 }
-function readMain(){
- state.count=+$("count").value;state.freq=clamp(+$("freq").value||65,20,200);
- state.speed=clamp(+$("speed").value||343,300,360);state.range=+$("range").value;
- state.spacing=+$("spacing").value;state.resolution=+$("resolution").value;
- state.master=+$("master").value||0;state.reference=+$("reference").value||100;
- state.ground=$("ground").checked;
-}
+
 function complexAt(x,y,f,angle=null){
- const w=TAU*f,stateK=w/state.speed;
  let re=0,im=0;
- const far=angle!==null;
+ const w=TAU*f,k=w/state.speed;
  const R=state.range;
  state.subs.forEach(s=>{
   if(s.mute)return;
   const gain=Math.pow(10,(s.gain+state.master)/20);
   const delay=s.delay/1000;
-  let distance,phase;
-  if(far){
-   const ux=Math.cos(angle),uy=Math.sin(angle);
-   distance=R-(s.x*ux+s.y*uy);
-   phase=-stateK*distance-w*delay;
+  let dist;
+  if(angle!==null){
+   dist=R-(s.x*Math.cos(angle)+s.y*Math.sin(angle));
   }else{
-   distance=Math.sqrt((x-s.x)**2+(y-s.y)**2);
-   distance=Math.max(.35,distance);
-   phase=-stateK*distance-w*delay;
+   dist=Math.hypot(x-s.x,y-s.y);
   }
-  const amp=gain/distance;
-  const sign=s.polarity;
-  re+=sign*amp*Math.cos(phase);im+=sign*amp*Math.sin(phase);
-  if(!far&&state.ground){
-   const imageY=-s.y;
-   const d2=Math.max(.35,Math.sqrt((x-s.x)**2+(y-imageY)**2));
-   const p2=-stateK*d2-w*delay;
-   re+=sign*amp*.75*Math.cos(p2);im+=sign*amp*.75*Math.sin(p2);
+  dist=Math.max(.3,dist);
+  const phase=-k*dist-w*delay;
+  const amp=gain/dist*s.polarity;
+  re+=amp*Math.cos(phase);
+  im+=amp*Math.sin(phase);
+  if(angle===null&&state.ground){
+   const mirrorDist=Math.max(.3,Math.hypot(x-s.x,y+s.y));
+   const p=-k*mirrorDist-w*delay;
+   re+=amp*.7*Math.cos(p);
+   im+=amp*.7*Math.sin(p);
   }
  });
  return {re,im,mag:Math.hypot(re,im),phase:Math.atan2(im,re)};
 }
-function axial(f,angle){
- return complexAt(0,0,f,angle).mag;
+
+function axial(f,a){return complexAt(0,0,f,a).mag;}
+
+function prepareCanvas(id){
+ const c=$(id),ctx=c.getContext("2d");
+ ctx.clearRect(0,0,c.width,c.height);
+ return {c,ctx,W:c.width,H:c.height};
 }
-function normalizedDb(mag,ref){
- return 20*Math.log10(Math.max(mag,1e-9)/Math.max(ref,1e-9));
+
+function drawCabinet(ctx,x,y,scale,s,index){
+ const w=.75*scale,h=.65*scale;
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.fillStyle=s.mute?"#566273":s.facing===1?"#176ca8":"#963b50";
+ ctx.strokeStyle="#e8f2ff";ctx.lineWidth=2;
+ ctx.fillRect(-w/2,-h/2,w,h);
+ ctx.strokeRect(-w/2,-h/2,w,h);
+ const face=s.facing===1?h/2:-h/2;
+ ctx.fillStyle=s.facing===1?"#36d8ce":"#ff8b9a";
+ ctx.fillRect(-w/2,face-4,w,8);
+ ctx.fillStyle="#fff";ctx.font="bold 13px Arial";
+ ctx.textAlign="center";ctx.fillText("S"+(index+1),0,4);
+ ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,s.facing* Math.max(17,h*.55));
+ ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.stroke();
+ ctx.beginPath();
+ const ay=s.facing*Math.max(17,h*.55);
+ ctx.moveTo(0,ay);ctx.lineTo(-6,ay-s.facing*8);ctx.lineTo(6,ay-s.facing*8);
+ ctx.closePath();ctx.fillStyle="#fff";ctx.fill();
+ ctx.restore();
 }
+
+function drawTop(){
+ const {ctx,W,H}=prepareCanvas("topView");
+ const xs=state.subs.map(s=>s.x),ys=state.subs.map(s=>s.y);
+ const minX=Math.min(-2,...xs)-1,maxX=Math.max(state.range,...xs)+1;
+ const minY=Math.min(-state.range*.4,...ys)-2,maxY=Math.max(state.range*.4,...ys)+2;
+ const scale=Math.min((W-65)/(maxX-minX),(H-55)/(maxY-minY));
+ const ox=32-minX*scale,oy=H/2;
+ const X=x=>ox+x*scale,Y=y=>oy-y*scale;
+ ctx.strokeStyle="#293e55";ctx.fillStyle="#8395aa";ctx.lineWidth=1;
+ for(let x=Math.ceil(minX/5)*5;x<maxX;x+=5){
+  ctx.beginPath();ctx.moveTo(X(x),12);ctx.lineTo(X(x),H-20);ctx.stroke();
+ }
+ for(let y=Math.ceil(minY/5)*5;y<maxY;y+=5){
+  ctx.beginPath();ctx.moveTo(20,Y(y));ctx.lineTo(W-10,Y(y));ctx.stroke();
+ }
+ ctx.fillStyle="#38a8ff";ctx.font="bold 12px Arial";
+ ctx.fillText("AUDIENCE AREA  →",W-150,20);
+ ctx.fillStyle="#a7b7c9";ctx.fillText("STAGE / REAR",12,20);
+ state.subs.forEach((s,i)=>drawCabinet(ctx,X(s.x),Y(s.y),scale,s,i));
+}
+
+function drawSide(){
+ const {ctx,W,H}=prepareCanvas("sideView");
+ ctx.strokeStyle="#31455c";ctx.lineWidth=1;
+ const base=H-55;
+ ctx.beginPath();ctx.moveTo(20,base);ctx.lineTo(W-15,base);ctx.stroke();
+ ctx.fillStyle="#8b9caf";ctx.font="11px Arial";
+ ctx.fillText("GROUND / STAGE",15,H-20);
+ const vertical=state.layout==="vertical";
+ if(vertical){
+  const maxZ=Math.max(1,...state.subs.map(s=>s.z+.65));
+  const scale=Math.min((H-95)/maxZ,(W-100)/1.2);
+  state.subs.forEach((s,i)=>{
+   const w=.75*scale,h=.65*scale;
+   const x=W/2-w/2,y=base-(s.z+.65)*scale;
+   ctx.fillStyle=s.mute?"#566273":s.facing===1?"#176ca8":"#963b50";
+   ctx.strokeStyle="#e8f2ff";ctx.lineWidth=2;
+   ctx.fillRect(x,y,w,h);ctx.strokeRect(x,y,w,h);
+   ctx.fillStyle="#fff";ctx.font="bold 12px Arial";ctx.textAlign="center";
+   ctx.fillText("SUB "+(i+1),W/2,y+h/2+4);
+   ctx.fillStyle=s.facing===1?"#36d8ce":"#ff8b9a";
+   ctx.fillRect(x,s.facing===1?y+h-5:y,w,5);
+  });
+  ctx.textAlign="left";
+  ctx.fillStyle="#aebdd0";ctx.fillText("VERTICAL CABINET STACK",12,20);
+ }else{
+  const minY=Math.min(...state.subs.map(s=>s.y))-1;
+  const maxY=Math.max(...state.subs.map(s=>s.y))+1;
+  const span=maxY-minY;
+  const scale=Math.min((W-70)/Math.max(span,1),(H-100)/1.5);
+  state.subs.forEach((s,i)=>{
+   const x=W/2-.65*scale/2;
+   const y=base-(s.y-minY+1)*scale-.65*scale/2;
+   const w=.65*scale,h=.65*scale;
+   ctx.fillStyle=s.mute?"#566273":s.facing===1?"#176ca8":"#963b50";
+   ctx.strokeStyle="#e8f2ff";ctx.lineWidth=2;
+   ctx.fillRect(x,y,w,h);ctx.strokeRect(x,y,w,h);
+   ctx.fillStyle="#fff";ctx.font="bold 12px Arial";ctx.textAlign="center";
+   ctx.fillText("S"+(i+1),x+w/2,y+h/2+4);
+  });
+  ctx.textAlign="left";
+  ctx.fillStyle="#aebdd0";ctx.fillText("HORIZONTAL LINE · SIDE ELEVATION",12,20);
+ }
+}
+
 function drawHeatmap(){
- const c=$("heatmap"),ctx=c.getContext("2d"),W=c.width,H=c.height;
- const res=state.resolution,cols=res,rows=Math.round(res*H/W);
- const cellW=W/cols,cellH=H/rows;
- const vals=new Float32Array(cols*rows);let max=-1e9,min=1e9;
+ const {ctx,W,H}=prepareCanvas("heatmap");
+ const res=state.quality,cols=res,rows=Math.round(res*H/W);
+ const xs=state.subs.map(s=>s.x),ys=state.subs.map(s=>s.y);
+ const minX=Math.min(-3,...xs)-1,maxX=Math.max(state.range,...xs)+1;
+ const minY=Math.min(-state.range*.48,...ys)-2,maxY=Math.max(state.range*.48,...ys)+2;
+ let max=-1e9;
+ const vals=new Float32Array(cols*rows);
  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
-  const x=(i/(cols-1))*state.range;
-  const y=((j/(rows-1))-.5)*state.range*.62;
-  const v=db20(complexAt(x,y,state.freq).mag);
-  vals[j*cols+i]=v;max=Math.max(max,v);min=Math.min(min,v);
+  const x=minX+(maxX-minX)*i/(cols-1);
+  const y=maxY-(maxY-minY)*j/(rows-1);
+  const v=db(complexAt(x,y,state.freq).mag);
+  vals[j*cols+i]=v;max=Math.max(max,v);
  }
- const floor=max-30;
+ const floor=max-30,cw=W/cols,ch=H/rows;
  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
-  const v=vals[j*cols+i],t=clamp((v-floor)/30,0,1);
-  const hue=240-240*t;
-  ctx.fillStyle=`hsl(${hue},85%,${25+32*t}%)`;
-  ctx.fillRect(i*cellW,j*cellH,Math.ceil(cellW)+1,Math.ceil(cellH)+1);
+  const t=clamp((vals[j*cols+i]-floor)/30,0,1);
+  ctx.fillStyle=`hsl(${240-240*t},85%,${24+34*t}%)`;
+  ctx.fillRect(i*cw,j*ch,cw+1,ch+1);
  }
- ctx.strokeStyle="rgba(255,255,255,.13)";ctx.lineWidth=1;
- for(let k=1;k<5;k++){
-  let x=k*W/5;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();
-  let y=k*H/5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+ const X=x=>(x-minX)/(maxX-minX)*W;
+ const Y=y=>(maxY-y)/(maxY-minY)*H;
+ ctx.strokeStyle="rgba(255,255,255,.17)";
+ for(let i=1;i<5;i++){
+  ctx.beginPath();ctx.moveTo(i*W/5,0);ctx.lineTo(i*W/5,H);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,i*H/5);ctx.lineTo(W,i*H/5);ctx.stroke();
  }
- const mapX=x=>x/state.range*W;
- const mapY=y=>(.5-y/(state.range*.62))*H;
- state.subs.forEach((s,i)=>{
-  ctx.beginPath();ctx.arc(mapX(s.x),mapY(s.y),8,0,TAU);
-  ctx.fillStyle=s.mute?"#7c8794":(s.polarity<0?"#ff6477":"#fff");ctx.fill();
-  ctx.strokeStyle="#06111c";ctx.lineWidth=2;ctx.stroke();
-  ctx.fillStyle="#fff";ctx.font="bold 12px Arial";ctx.fillText(String(i+1),mapX(s.x)+10,mapY(s.y)-9);
- });
- ctx.fillStyle="rgba(255,255,255,.85)";ctx.font="bold 12px Arial";
- ctx.fillText("REAR",10,18);ctx.fillText("AUDIENCE  →",W-120,18);
+ state.subs.forEach((s,i)=>drawCabinet(ctx,X(s.x),Y(s.y),Math.max(8,Math.min(W/(maxX-minX),H/(maxY-minY))),s,i));
+ ctx.fillStyle="#fff";ctx.font="bold 11px Arial";
+ ctx.fillText("AUDIENCE →",W-100,16);
 }
+
 function drawPolar(){
- const c=$("polar"),ctx=c.getContext("2d"),W=c.width,H=c.height;
- ctx.clearRect(0,0,W,H);const cx=W/2,cy=H/2+5,r=Math.min(W,H)*.39;
- ctx.strokeStyle="#26394d";ctx.lineWidth=1;
+ const {ctx,W,H}=prepareCanvas("polar");
+ const cx=W/2,cy=H/2,r=Math.min(W,H)*.39;
+ ctx.strokeStyle="#2b4056";ctx.lineWidth=1;
  for(let q=1;q<=4;q++){ctx.beginPath();ctx.arc(cx,cy,r*q/4,0,TAU);ctx.stroke();}
  for(let a=0;a<360;a+=30){
-  const t=rad(a);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+r*Math.cos(t),cy-r*Math.sin(t));ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+r*Math.cos(rad(a)),cy-r*Math.sin(rad(a)));ctx.stroke();
  }
- let max=0,arr=[];
+ let arr=[],max=0;
  for(let a=0;a<=360;a++){
   const v=axial(state.freq,rad(a));arr.push(v);max=Math.max(max,v);
  }
@@ -425,131 +562,160 @@ function drawPolar(){
   const x=cx+rr*Math.cos(rad(a)),y=cy-rr*Math.sin(rad(a));
   if(a===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
  });
- ctx.closePath();ctx.fillStyle="rgba(41,217,208,.15)";ctx.fill();
- ctx.strokeStyle="#29d9d0";ctx.lineWidth=2.5;ctx.stroke();
- ctx.fillStyle="#aebdce";ctx.font="11px Arial";
- ctx.fillText("0° FRONT",cx+5,cy-r-9);ctx.fillText("180° REAR",cx+5,cy+r+15);
- ctx.fillText("90°",cx+r+5,cy+4);ctx.fillText("270°",cx-r-34,cy+4);
+ ctx.closePath();ctx.fillStyle="rgba(41,217,208,.16)";ctx.fill();
+ ctx.strokeStyle="#29d9ce";ctx.lineWidth=3;ctx.stroke();
+ ctx.fillStyle="#aebdd0";ctx.font="11px Arial";
+ ctx.fillText("0° FRONT",cx+4,cy-r-8);
+ ctx.fillText("180° REAR",cx+4,cy+r+14);
+ ctx.fillText("90°",cx+r+5,cy+4);ctx.fillText("270°",cx-r-35,cy+4);
 }
-function drawResponse(){
- const c=$("response"),ctx=c.getContext("2d"),W=c.width,H=c.height;
- drawLineChart(ctx,W,H,20,200,0,0,arr=>{
-  const values=[];
-  for(let f=20;f<=200;f+=2)values.push({x:f,y:normalizedDb(axial(f,0),axial(state.freq,0))});
-  return values;
- },"Frequency (Hz)","Relative dB");
-}
-function drawPhase(){
- const c=$("phase"),ctx=c.getContext("2d"),W=c.width,H=c.height;
- const vals=[];
- for(let f=20;f<=200;f+=2)vals.push({x:f,y:complexAt(0,0,f,0).phase*180/Math.PI});
- drawLineChart(ctx,W,H,20,200,-180,180,()=>vals,"Frequency (Hz)","Phase (degrees)");
-}
-function drawLineChart(ctx,W,H,xmin,xmax,ymin,ymax,getData,xLabel,yLabel){
- ctx.clearRect(0,0,W,H);const L=45,R=12,T=12,B=35,w=W-L-R,h=H-T-B;
- ctx.strokeStyle="#26394d";ctx.fillStyle="#8797aa";ctx.font="10px Arial";
+
+function lineChart(id,values,xmin,xmax,ymin,ymax,xlabel,ylabel){
+ const {ctx,W,H}=prepareCanvas(id),L=48,R=12,T=14,B=35;
+ const w=W-L-R,h=H-T-B;
+ ctx.strokeStyle="#2b4056";ctx.fillStyle="#8b9caf";ctx.font="10px Arial";
  for(let i=0;i<=4;i++){
-  const y=T+h*i/4;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(W-R,y);ctx.stroke();
-  const val=ymax-(ymax-ymin)*i/4;ctx.fillText(val.toFixed(0),5,y+3);
+  const y=T+h*i/4;
+  ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(W-R,y);ctx.stroke();
+  ctx.fillText((ymax-(ymax-ymin)*i/4).toFixed(0),5,y+3);
  }
  for(let i=0;i<=6;i++){
-  const x=L+w*i/6;ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,T+h);ctx.stroke();
+  const x=L+w*i/6;
+  ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,T+h);ctx.stroke();
   ctx.fillText((xmin+(xmax-xmin)*i/6).toFixed(0),x-8,H-13);
  }
- const data=getData();ctx.beginPath();
- data.forEach((p,i)=>{
+ ctx.beginPath();
+ values.forEach((p,i)=>{
   const x=L+(p.x-xmin)/(xmax-xmin)*w;
   const y=T+(ymax-p.y)/(ymax-ymin)*h;
   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
  });
  ctx.strokeStyle="#38a8ff";ctx.lineWidth=2.5;ctx.stroke();
- ctx.fillStyle="#aebdce";ctx.fillText(xLabel,W/2-35,H-2);
- ctx.save();ctx.translate(12,H/2);ctx.rotate(-Math.PI/2);ctx.fillText(yLabel,0,0);ctx.restore();
+ ctx.fillStyle="#aebdd0";ctx.fillText(xlabel,W/2-35,H-2);
+ ctx.save();ctx.translate(12,H/2);ctx.rotate(-Math.PI/2);ctx.fillText(ylabel,0,0);ctx.restore();
 }
-function buildTable(){
- $("dspTable").innerHTML=state.subs.map((s,i)=>`
- <tr><td>SUB ${i+1}</td><td>${s.x.toFixed(2)} m</td><td>${s.y.toFixed(2)} m</td>
- <td>${s.delay.toFixed(3)} ms</td><td class="${s.polarity<0?"warn":"good"}">${s.polarity<0?"INVERT":"NORMAL"}</td><td>${s.gain.toFixed(1)} dB</td></tr>`).join("");
+
+function drawGraphs(){
+ const response=[],phase=[];
+ const ref=Math.max(axial(state.freq,0),1e-9);
+ for(let f=20;f<=200;f+=2){
+  response.push({x:f,y:clamp(db(axial(f,0)/ref),-36,12)});
+  phase.push({x:f,y:complexAt(0,0,f,0).phase*180/Math.PI});
+ }
+ lineChart("response",response,20,200,-36,12,"Frequency Hz","Relative dB");
+ lineChart("phase",phase,20,200,-180,180,"Frequency Hz","Phase °");
 }
-function calculate(){
- syncInputs();buildSubControls();drawHeatmap();drawPolar();drawResponse();drawPhase();buildTable();
+
+function buildDSP(){
+ $("dsp").innerHTML=state.subs.map((s,i)=>`
+ <tr><td>SUB ${i+1}</td><td>${s.x.toFixed(2)}</td><td>${s.y.toFixed(2)}</td>
+ <td>${s.z.toFixed(2)}</td><td class="${s.facing===1?"good":"bad"}">${s.facing===1?"FRONT":"REAR"}</td>
+ <td>${s.delay.toFixed(3)} ms</td><td>${s.polarity===1?"NORMAL":"INVERT"}</td><td>${s.gain.toFixed(1)} dB</td></tr>`).join("");
+}
+
+function calculateMetrics(){
  const front=axial(state.freq,0),rear=axial(state.freq,Math.PI);
- const frontDb=state.reference+db20(front),rearDb=state.reference+db20(rear);
- const rejection=20*Math.log10(Math.max(front,1e-9)/Math.max(rear,1e-9));
- const delays=state.subs.map(s=>s.delay),span=Math.max(...delays)-Math.min(...delays);
+ const frontDb=state.reference+db(front);
+ const rearDb=state.reference+db(rear);
+ const rejection=db(front/Math.max(rear,1e-9));
+ const delays=state.subs.map(s=>s.delay);
+ const span=Math.max(...delays)-Math.min(...delays);
  $("forward").textContent=frontDb.toFixed(1)+" dB";
  $("rejection").textContent=rejection.toFixed(1)+" dB";
- $("rejection").style.color=rejection>10?"var(--green)":"var(--orange)";
+ $("rejection").style.color=rejection>=10?"var(--green)":"var(--orange)";
  $("wavelength").textContent=(state.speed/state.freq).toFixed(2)+" m";
  $("delaySpan").textContent=span.toFixed(2)+" ms";
- $("frontInfo").textContent=`Estimated relative axial level: ${frontDb.toFixed(1)} dB at ${state.range} m reference distance.`;
- $("rearInfo").textContent=`Estimated relative axial level: ${rearDb.toFixed(1)} dB. Rear rejection: ${rejection.toFixed(1)} dB.`;
- const notes=state.mode==="endfire"
- ? `End-Fire layout: ${state.count} cabinets, ${state.spacing.toFixed(2)} m spacing. Current delay progression is based on geometric path compensation (spacing ÷ sound speed). Array directivity varies with frequency and spacing.`
- : `Cardioid layout: ${Math.ceil(state.count/2)} front cabinet(s), ${Math.floor(state.count/2)} rear cabinet(s). Rear row is polarity-inverted and delayed by the row spacing divided by sound speed. This is a starting gradient arrangement, not a universal cardioid preset.`;
- $("engineeringNotes").textContent=notes+" Results are idealized free-field point-source estimates. They do not include cabinet-specific phase response, port/driver directivity, compression, limiter behaviour, boundaries, or measured transfer functions.";
+ $("frontInfo").textContent=`Forward axial relative estimate: ${frontDb.toFixed(1)} dB.`;
+ $("rearInfo").textContent=`Rear axial relative estimate: ${(state.reference+db(rear)).toFixed(1)} dB. Rejection: ${rejection.toFixed(1)} dB.`;
+ $("engineering").textContent=state.mode==="endfire"
+ ?`End-Fire: ${state.count} cabinets. Electronic delay progression is calculated from the X-axis cabinet spacing and sound speed. Cabinet positions and DSP controls are editable.`
+ :`Cardioid layout: ${state.count} cabinets. Cabinet facing direction is independently selectable. Physical orientation does not automatically invert electrical polarity. Set polarity and delay separately for the desired acoustic result.`;
 }
-function exportReport(){
- const rows=state.subs.map((s,i)=>`SUB ${i+1},${s.x},${s.y},${s.delay},${s.polarity},${s.gain},${s.mute}`).join("\n");
- const report=`LIVE MEDIA ACOUSTIC LAB - ARRAY REPORT
-Mode,${state.mode}
-Frequency,${state.freq} Hz
-Sound speed,${state.speed} m/s
-Subwoofers,${state.count}
-Spacing,${state.spacing} m
-Forward estimate,${$("forward").textContent}
-Rear rejection,${$("rejection").textContent}
-Wavelength,${$("wavelength").textContent}
-Delay span,${$("delaySpan").textContent}
 
-Cabinet,X(m),Y(m),Delay(ms),Polarity,Gain(dB),Mute
-${rows}
+function render(){
+ sync();buildControls();
+ drawTop();drawSide();drawHeatmap();drawPolar();drawGraphs();
+ buildDSP();calculateMetrics();
+}
 
-NOTE: Idealized point-source simulation. Verify with measurement.
-`;
- const blob=new Blob([report],{type:"text/csv"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="LiveMedia-Acoustic-Report.csv";a.click();URL.revokeObjectURL(a.href);
+function recalcFromInputs(){
+ const oldCount=state.count;
+ readMain();
+ if(state.count!==oldCount)makeSubs();
+ else if(state.mode==="endfire"&&["spacing","speed"].includes(event?.target?.id))applyGeometry(false);
+ render();
 }
-function saveSetup(){
- localStorage.setItem("lm_acoustic_setup",JSON.stringify(state));
- alert("Setup saved on this device.");
-}
-function loadSetup(){
- const raw=localStorage.getItem("lm_acoustic_setup");
- if(!raw){alert("No saved setup found.");return;}
- try{
-  const data=JSON.parse(raw);
-  Object.assign(state,data);readMain();syncInputs();calculate();
- }catch(e){alert("Saved setup could not be loaded.");}
-}
-function reset(){
- state.mode="endfire";state.count=4;state.freq=65;state.speed=343;state.range=30;
- state.spacing=1;state.resolution=100;state.master=0;state.reference=100;state.ground=false;
- initSubs();syncInputs();calculate();
-}
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
- state.mode=b.dataset.mode;applyPreset();syncInputs();calculate();
+
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{
+ state.mode=b.dataset.mode;
+ applyGeometry(true);
+ render();
 }));
-["count","freq","speed","range","spacing","resolution","master","reference","ground"].forEach(id=>{
+
+["count","spacing","freq","speed","range","reference","master","ground","quality","layout"].forEach(id=>{
+ $(id).addEventListener("input",()=>{
+  const previousCount=state.count;
+  readMain();
+  if(state.count!==previousCount)makeSubs();
+  else if(state.mode==="endfire"&&(id==="spacing"||id==="speed"))applyGeometry(false);
+  render();
+ });
  $(id).addEventListener("change",()=>{
-  const oldCount=state.count;readMain();
-  if(state.count!==oldCount)initSubs();
-  else if(id==="spacing"||id==="speed"||id==="freq")applyPreset();
-  syncInputs();calculate();
+  const previousCount=state.count;
+  readMain();
+  if(state.count!==previousCount)makeSubs();
+  else if(state.mode==="endfire"&&(id==="spacing"||id==="speed"))applyGeometry(false);
+  render();
  });
 });
-$("applyBtn").addEventListener("click",()=>{readMain();calculate();});
-$("resetBtn").addEventListener("click",reset);
-$("saveBtn").addEventListener("click",saveSetup);
-$("loadBtn").addEventListener("click",loadSetup);
-$("exportBtn").addEventListener("click",exportReport);
-$("copyBtn").addEventListener("click",()=>{
- const text=state.subs.map((s,i)=>`SUB ${i+1}: ${s.delay.toFixed(3)} ms | ${s.polarity<0?"INVERT":"NORMAL"} | ${s.gain.toFixed(1)} dB`).join("\n");
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(text).then(()=>alert("DSP delay list copied.")).catch(()=>prompt("Copy DSP delays:",text));
- }else prompt("Copy DSP delays:",text);
+
+$("reset").addEventListener("click",()=>{
+ Object.assign(state,{mode:"endfire",layout:"horizontal",count:4,spacing:1,freq:65,speed:343,range:30,reference:100,master:0,ground:false,quality:90});
+ makeSubs();render();
 });
-initSubs();syncInputs();calculate();
+
+$("save").addEventListener("click",()=>{
+ localStorage.setItem("lm_acoustic_setup",JSON.stringify(state));
+ alert("Setup saved on this device.");
+});
+
+$("load").addEventListener("click",()=>{
+ const raw=localStorage.getItem("lm_acoustic_setup");
+ if(!raw){alert("No saved setup.");return;}
+ try{
+  const data=JSON.parse(raw);
+  Object.assign(state,data);
+  state.count=clamp(state.count,2,6);
+  state.subs=state.subs.slice(0,6);
+  render();
+ }catch(e){alert("Unable to load setup.");}
+});
+
+$("export").addEventListener("click",()=>{
+ const lines=[
+  "LIVE MEDIA ACOUSTIC LAB",
+  `Mode,${state.mode}`,
+  `Layout,${state.layout}`,
+  `Frequency,${state.freq} Hz`,
+  `Sound Speed,${state.speed} m/s`,
+  `Cabinet Spacing,${state.spacing} m`,
+  "Cabinet,X,Y,Z,Direction,Delay ms,Polarity,Gain dB,Mute",
+  ...state.subs.map((s,i)=>[i+1,s.x,s.y,s.z,s.facing===1?"FRONT":"REAR",s.delay,s.polarity,s.gain,s.mute].join(","))
+ ];
+ const blob=new Blob([lines.join("\n")],{type:"text/csv"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="LiveMedia-Acoustic-Lab.csv";a.click();
+ URL.revokeObjectURL(url);
+});
+
+$("copy").addEventListener("click",()=>{
+ const txt=state.subs.map((s,i)=>`SUB ${i+1}: ${s.delay.toFixed(3)} ms | ${s.polarity===1?"NORMAL":"INVERT"} | ${s.gain} dB | ${s.facing===1?"FRONT":"REAR"}`).join("\n");
+ if(navigator.clipboard?.writeText){
+  navigator.clipboard.writeText(txt).then(()=>alert("DSP settings copied.")).catch(()=>prompt("Copy DSP settings",txt));
+ }else prompt("Copy DSP settings",txt);
+});
+
+makeSubs();render();
 </script>
 </body>
 </html>
