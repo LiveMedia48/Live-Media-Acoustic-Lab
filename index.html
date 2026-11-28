@@ -9,17 +9,8 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
- background:#09090e;color:#fff;
- font-family:Arial,Helvetica,sans-serif;
- min-height:100vh
-}
-header{
- padding:20px 5%;background:#111019;
- border-bottom:1px solid #30243b;
- display:flex;justify-content:space-between;
- align-items:center;gap:15px;flex-wrap:wrap
-}
+body{background:#09090e;color:#fff;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{padding:20px 5%;background:#111019;border-bottom:1px solid #30243b;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .logo{font-size:21px;font-weight:900}
 .logo span{color:#bd78ff}
 header small{color:#aaa}
@@ -28,71 +19,28 @@ header small{color:#aaa}
 .hero small{color:#bd78ff;letter-spacing:3px}
 .hero h1{font-size:clamp(30px,5vw,48px);margin:12px 0}
 .hero p{color:#aaa;line-height:1.7}
-.layout{
- display:grid;grid-template-columns:320px 1fr;
- gap:20px;align-items:start
-}
-.panel{
- background:#14121c;border:1px solid #30243b;
- border-radius:12px;padding:20px;margin-bottom:18px
-}
+.layout{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
+.panel{background:#14121c;border:1px solid #30243b;border-radius:12px;padding:20px;margin-bottom:18px}
 .panel h2{font-size:17px;margin-bottom:18px}
-.panel h3{font-size:14px;margin-bottom:12px;color:#c084fc}
 label{display:block;font-size:12px;color:#bbb;margin:15px 0 7px}
-input,select{
- width:100%;background:#09090e;color:#fff;
- border:1px solid #41344d;border-radius:6px;
- padding:11px;font-size:14px
-}
-button{
- background:#a344e8;color:#fff;border:0;
- padding:12px 16px;border-radius:6px;
- cursor:pointer;font-weight:bold
-}
+input,select{width:100%;background:#09090e;color:#fff;border:1px solid #41344d;border-radius:6px;padding:11px;font-size:14px}
+button{background:#a344e8;color:#fff;border:0;padding:12px 16px;border-radius:6px;cursor:pointer;font-weight:bold}
 button:hover{background:#bd78ff}
 button.secondary{background:#292331}
 button.danger{background:#8d2945}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
 .sub-list{display:grid;gap:10px}
-.sub-item{
- background:#211b2b;border:1px solid #41344d;
- border-radius:7px;padding:12px;font-size:13px;
- display:flex;justify-content:space-between;align-items:center
-}
+.sub-item{background:#211b2b;border:1px solid #41344d;border-radius:7px;padding:12px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .sub-item button{padding:7px 10px}
-.canvas-wrap{
- background:#0c0b12;border:1px solid #30243b;
- border-radius:10px;padding:15px
-}
-canvas{
- width:100%;height:auto;display:block;
- background:#11101a;border-radius:5px;
- touch-action:manipulation
-}
-.legend{
- display:flex;justify-content:space-between;
- gap:10px;flex-wrap:wrap;color:#aaa;
- font-size:11px;margin-top:12px
-}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:12px;margin-top:18px
-}
-.stat{
- background:#211b2b;padding:15px;
- border-radius:8px;border:1px solid #30243b
-}
+.canvas-wrap{background:#0c0b12;border:1px solid #30243b;border-radius:10px;padding:15px}
+canvas{width:100%;height:auto;display:block;background:#11101a;border-radius:5px;touch-action:manipulation}
+.legend{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#aaa;font-size:11px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stat{background:#211b2b;padding:15px;border-radius:8px;border:1px solid #30243b}
 .stat small{color:#aaa}
 .stat strong{display:block;font-size:22px;margin-top:8px;color:#c084fc}
-footer{
- text-align:center;color:#777;padding:30px;
- border-top:1px solid #30243b;margin-top:40px;
- font-size:12px;line-height:2
-}
-@media(max-width:850px){
- .layout{grid-template-columns:1fr}
- .stats{grid-template-columns:repeat(2,1fr)}
-}
+footer{text-align:center;color:#777;padding:30px;border-top:1px solid #30243b;margin-top:40px;font-size:12px;line-height:2}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 
@@ -108,7 +56,7 @@ footer{
 <section class="hero">
  <small>LIVE SOUND ENGINEERING TOOLS</small>
  <h1>Subwoofer Array Simulator</h1>
- <p>Design, position and analyze subwoofer arrays using a simplified acoustic simulation engine.</p>
+ <p>Design, position and analyze subwoofer arrays using an acoustic simulation engine.</p>
 </section>
 
 <div class="layout">
@@ -185,18 +133,9 @@ footer{
 </div>
 
 <div class="stats">
-<div class="stat">
-<small>Subwoofers</small>
-<strong id="count">0</strong>
-</div>
-<div class="stat">
-<small>Frequency</small>
-<strong id="freqStat">65 Hz</strong>
-</div>
-<div class="stat">
-<small>Wavelength</small>
-<strong id="waveStat">5.28 m</strong>
-</div>
+<div class="stat"><small>Subwoofers</small><strong id="count">0</strong></div>
+<div class="stat"><small>Frequency</small><strong id="freqStat">65 Hz</strong></div>
+<div class="stat"><small>Wavelength</small><strong id="waveStat">5.28 m</strong></div>
 </div>
 
 <div class="actions">
@@ -210,13 +149,7 @@ footer{
 <div class="panel">
 <h2>Simulation Information</h2>
 <p style="color:#aaa;line-height:1.8;font-size:13px">
-This is an initial educational far-field approximation.
-It calculates complex pressure summation from subwoofer
-positions, gain, delay and polarity at a single frequency.
-It does not yet model room reflections, ground effects,
-cabinet directivity, limiter behavior or calibrated SPL.
-Results are relative and not a substitute for Smaart
-measurements or professional acoustic prediction software.
+This is an educational far-field approximation. It calculates complex pressure summation from subwoofer positions, gain, delay and polarity at a single frequency. It does not yet model room reflections, ground effects, cabinet directivity, limiter behavior or calibrated SPL. Results are relative and not a substitute for Smaart measurements or professional acoustic prediction software.
 </p>
 </div>
 
@@ -233,274 +166,503 @@ Live Media Acoustic Lab · Version 0.1<br>
 <script>
 "use strict";
 
-let subs = [
- {x:0,y:0,gain:0,delay:0,polarity:1}
-];
+/* =========================================
+   ACOUSTIC ENGINE
+========================================= */
 
-const $ = id => document.getElementById(id);
+const AcousticEngine = (() => {
 
-function getSettings(){
- const f = Number($("frequency").value);
- const c = Number($("speed").value);
- const r = Number($("range").value);
+    function wavelength(frequency, speed = 343) {
+        if (!Number.isFinite(frequency) || frequency <= 0 ||
+            !Number.isFinite(speed) || speed <= 0) {
+            throw new Error("Invalid frequency or sound speed");
+        }
+        return speed / frequency;
+    }
 
- if(!Number.isFinite(f)||f<20||f>200||
-    !Number.isFinite(c)||c<300||c>360||
-    !Number.isFinite(r)||r<5||r>100){
-  alert("Enter valid simulation settings.");
-  return null;
- }
- return {f,c,r};
+    function phaseDelay(distance, frequency, speed = 343) {
+        if (distance < 0 || frequency <= 0 || speed <= 0) {
+            throw new Error("Invalid acoustic parameters");
+        }
+        return (distance / speed) * 1000;
+    }
+
+    function pressureAt(x, y, frequency, speed, subs) {
+        if (!Array.isArray(subs) || frequency <= 0 || speed <= 0) {
+            throw new Error("Invalid simulation input");
+        }
+
+        let real = 0;
+        let imaginary = 0;
+        const omega = 2 * Math.PI * frequency;
+
+        for (const sub of subs) {
+            const distance = Math.hypot(x - sub.x, y - sub.y);
+            const safeDistance = Math.max(distance, 0.5);
+            const gain = Math.pow(10, sub.gain / 20);
+            const amplitude = gain / safeDistance;
+
+            const phase =
+                -omega * safeDistance / speed
+                -omega * sub.delay / 1000
+                +(sub.polarity < 0 ? Math.PI : 0);
+
+            real += amplitude * Math.cos(phase);
+            imaginary += amplitude * Math.sin(phase);
+        }
+
+        return Math.hypot(real, imaginary);
+    }
+
+    function decibels(value, reference = 1) {
+        if (value < 0 || reference <= 0) {
+            throw new Error("Invalid pressure value");
+        }
+        return 20 * Math.log10(Math.max(value / reference, 1e-12));
+    }
+
+    function createGrid(options) {
+        const {
+            width, height, rangeX, rangeY,
+            frequency, speed, subs
+        } = options;
+
+        if (width < 2 || height < 2 ||
+            rangeX <= 0 || rangeY <= 0) {
+            throw new Error("Invalid grid dimensions");
+        }
+
+        const data = new Float32Array(width * height);
+
+        for (let py = 0; py < height; py++) {
+            for (let px = 0; px < width; px++) {
+                const x = (px / (width - 1)) * rangeX;
+                const y = ((height / 2 - py) / height) * rangeY;
+
+                data[py * width + px] =
+                    pressureAt(x, y, frequency, speed, subs);
+            }
+        }
+
+        return data;
+    }
+
+    return Object.freeze({
+        wavelength,
+        phaseDelay,
+        pressureAt,
+        decibels,
+        createGrid
+    });
+
+})();
+
+
+/* =========================================
+   APPLICATION CONTROLLER
+========================================= */
+
+const AcousticApp = (() => {
+
+    const state = {
+        frequency: 65,
+        speed: 343,
+        range: 30,
+        subs: [
+            {x:0,y:0,gain:0,delay:0,polarity:1}
+        ]
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function readSettings() {
+        const f = Number($("frequency").value);
+        const c = Number($("speed").value);
+        const r = Number($("range").value);
+
+        if (!Number.isFinite(f) || f < 20 || f > 200 ||
+            !Number.isFinite(c) || c < 300 || c > 360 ||
+            !Number.isFinite(r) || r < 5 || r > 100) {
+            throw new Error("Enter valid simulation settings.");
+        }
+
+        state.frequency = f;
+        state.speed = c;
+        state.range = r;
+    }
+
+    function render() {
+        const list = $("subList");
+        list.replaceChildren();
+
+        state.subs.forEach((s,i) => {
+            const item = document.createElement("div");
+            item.className = "sub-item";
+
+            const info = document.createElement("span");
+            info.textContent =
+                `SUB ${i+1} | X:${s.x} Y:${s.y} | ${s.delay}ms`;
+
+            const del = document.createElement("button");
+            del.className = "danger";
+            del.textContent = "REMOVE";
+            del.onclick = () => removeSubwoofer(i);
+
+            item.append(info,del);
+            list.appendChild(item);
+        });
+
+        $("count").textContent = state.subs.length;
+    }
+
+    function calculate() {
+        try {
+            readSettings();
+
+            const canvas = $("heatmap");
+            const ctx = canvas.getContext("2d");
+            const width = canvas.width;
+            const height = canvas.height;
+
+            const grid = AcousticEngine.createGrid({
+                width,
+                height,
+                rangeX: state.range,
+                rangeY: 30,
+                frequency: state.frequency,
+                speed: state.speed,
+                subs: state.subs
+            });
+
+            let maximum = 0;
+            for (const value of grid) {
+                maximum = Math.max(maximum,value);
+            }
+
+            const image = ctx.createImageData(width,height);
+            const reference = Math.max(maximum,1e-12);
+
+            for (let i=0; i<grid.length; i++) {
+                const level = Math.max(0,Math.min(1,
+                    (20*Math.log10(
+                        Math.max(grid[i]/reference,1e-6)
+                    )+40)/40
+                ));
+
+                const p = i*4;
+                image.data[p] = Math.round(25+220*level);
+                image.data[p+1] = Math.round(15+80*level);
+                image.data[p+2] = Math.round(60+195*(1-level));
+                image.data[p+3] = 255;
+            }
+
+            ctx.putImageData(image,0,0);
+
+            const scale = width/state.range;
+
+            state.subs.forEach((s,i) => {
+                const x = s.x*scale;
+                const y = height/2-s.y*scale;
+
+                ctx.beginPath();
+                ctx.arc(x,y,9,0,Math.PI*2);
+                ctx.fillStyle="#fff";
+                ctx.fill();
+
+                ctx.fillStyle="#fff";
+                ctx.font="bold 14px Arial";
+                ctx.fillText("S"+(i+1),x+12,y-10);
+            });
+
+            $("freqStat").textContent=state.frequency+" Hz";
+            $("waveStat").textContent=
+                AcousticEngine.wavelength(
+                    state.frequency,state.speed
+                ).toFixed(2)+" m";
+
+        } catch(error) {
+            alert(error.message);
+        }
+    }
+
+    function addSubwoofer(sub) {
+        if(state.subs.length>=16) {
+            alert("Maximum 16 subwoofers allowed.");
+            return;
+        }
+
+        const item = {
+            x:Number(sub.x),
+            y:Number(sub.y),
+            gain:Number(sub.gain),
+            delay:Number(sub.delay),
+            polarity:Number(sub.polarity)
+        };
+
+        if(!Object.values(item).every(Number.isFinite) ||
+            Math.abs(item.x)>100 ||
+            Math.abs(item.y)>100 ||
+            item.gain < -24 || item.gain > 12 ||
+            item.delay < 0 || item.delay > 100 ||
+            ![1,-1].includes(item.polarity)) {
+            alert("Invalid subwoofer settings.");
+            return;
+        }
+
+        state.subs.push(item);
+        render();
+        calculate();
+    }
+
+    function removeSubwoofer(index) {
+        if(index<0 || index>=state.subs.length) return;
+
+        state.subs.splice(index,1);
+        render();
+        calculate();
+    }
+
+    function applyPreset() {
+        const type=$("arrayType").value;
+
+        try {
+            readSettings();
+
+            if(type==="endfire") {
+                const spacing=1;
+                const delay=AcousticEngine.phaseDelay(
+                    spacing,state.frequency,state.speed
+                );
+
+                state.subs=[0,1,2].map(i => ({
+                    x:i*spacing,
+                    y:0,
+                    gain:0,
+                    delay:i*delay,
+                    polarity:1
+                }));
+
+            } else if(type==="cardioid") {
+                const delay=1000/(2*state.frequency);
+
+                state.subs=[
+                    {x:0,y:0,gain:0,delay:0,polarity:1},
+                    {x:-0.1,y:0,gain:0,delay:delay,polarity:-1}
+                ];
+
+            } else {
+                state.subs=[
+                    {x:0,y:0,gain:0,delay:0,polarity:1}
+                ];
+            }
+
+            render();
+            calculate();
+
+        } catch(error) {
+            alert(error.message);
+        }
+    }
+
+    function resetAll() {
+        state.frequency=65;
+        state.speed=343;
+        state.range=30;
+        state.subs=[
+            {x:0,y:0,gain:0,delay:0,polarity:1}
+        ];
+
+        $("frequency").value=65;
+        $("speed").value=343;
+        $("range").value=30;
+        $("arrayType").value="custom";
+
+        render();
+        calculate();
+    }
+
+    function exportData() {
+        try {
+            readSettings();
+
+            const data={
+                application:"Live Media Acoustic Lab",
+                version:"0.1",
+                frequency:state.frequency,
+                soundSpeed:state.speed,
+                range:state.range,
+                subwoofers:state.subs
+            };
+
+            const blob=new Blob(
+                [JSON.stringify(data,null,2)],
+                {type:"application/json"}
+            );
+
+            const url=URL.createObjectURL(blob);
+            const a=document.createElement("a");
+            a.href=url;
+            a.download="live-media-acoustic-project.json";
+            a.click();
+
+            setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+        } catch(error) {
+            alert(error.message);
+        }
+    }
+
+    function saveProject() {
+        try {
+            readSettings();
+
+            localStorage.setItem(
+                "lmAcousticProject",
+                JSON.stringify(state)
+            );
+
+            alert("Project saved in this browser.");
+
+        } catch(error) {
+            alert(error.message);
+        }
+    }
+
+    function loadProject() {
+        try {
+            const data=JSON.parse(
+                localStorage.getItem("lmAcousticProject")
+            );
+
+            if(!data ||
+                !Array.isArray(data.subs) ||
+                data.subs.length<1 ||
+                data.subs.length>16) {
+                throw new Error("Invalid project.");
+            }
+
+            const f=Number(data.frequency);
+            const c=Number(data.speed);
+            const r=Number(data.range);
+
+            if(!Number.isFinite(f)||f<20||f>200||
+                !Number.isFinite(c)||c<300||c>360||
+                !Number.isFinite(r)||r<5||r>100) {
+                throw new Error("Invalid settings.");
+            }
+
+            for(const s of data.subs) {
+                const values=[
+                    Number(s.x),Number(s.y),
+                    Number(s.gain),Number(s.delay),
+                    Number(s.polarity)
+                ];
+
+                if(!values.every(Number.isFinite) ||
+                    Math.abs(values[0])>100 ||
+                    Math.abs(values[1])>100 ||
+                    values[2]<-24 || values[2]>12 ||
+                    values[3]<0 || values[3]>100 ||
+                    ![1,-1].includes(values[4])) {
+                    throw new Error("Invalid subwoofer data.");
+                }
+            }
+
+            state.frequency=f;
+            state.speed=c;
+            state.range=r;
+            state.subs=data.subs.map(s=>({
+                x:Number(s.x),
+                y:Number(s.y),
+                gain:Number(s.gain),
+                delay:Number(s.delay),
+                polarity:Number(s.polarity)
+            }));
+
+            $("frequency").value=f;
+            $("speed").value=c;
+            $("range").value=r;
+
+            render();
+            calculate();
+
+        } catch(error) {
+            alert("No valid saved project found.");
+        }
+    }
+
+    return Object.freeze({
+        calculate,
+        addSubwoofer,
+        removeSubwoofer,
+        applyPreset,
+        resetAll,
+        exportData,
+        saveProject,
+        loadProject,
+        render
+    });
+
+})();
+
+
+/* =========================================
+   HTML BUTTON CONNECTIONS
+========================================= */
+
+function $(id) {
+    return document.getElementById(id);
 }
 
-function addSub(){
- if(subs.length>=16){
-  alert("Maximum 16 subwoofers allowed.");
-  return;
- }
-
- const sub={
-  x:Number($("posX").value),
-  y:Number($("posY").value),
-  gain:Number($("gain").value),
-  delay:Number($("delay").value),
-  polarity:Number($("polarity").value)
- };
-
- if(!Object.values(sub).every(Number.isFinite)||
-    Math.abs(sub.x)>100||Math.abs(sub.y)>100||
-    sub.gain < -24||sub.gain > 12||
-    sub.delay < 0||sub.delay > 100){
-  alert("Invalid subwoofer settings.");
-  return;
- }
-
- subs.push(sub);
- render();
- calculate();
+function calculate() {
+    AcousticApp.calculate();
 }
 
-function removeSub(index){
- subs.splice(index,1);
- render();
- calculate();
+function addSub() {
+    AcousticApp.addSubwoofer({
+        x:$("posX").value,
+        y:$("posY").value,
+        gain:$("gain").value,
+        delay:$("delay").value,
+        polarity:$("polarity").value
+    });
 }
 
-function render(){
- $("subList").innerHTML="";
-
- subs.forEach((s,i)=>{
-  const item=document.createElement("div");
-  item.className="sub-item";
-
-  const info=document.createElement("span");
-  info.textContent=`SUB ${i+1} | X:${s.x} Y:${s.y} | ${s.delay}ms`;
-
-  const del=document.createElement("button");
-  del.className="danger";
-  del.textContent="REMOVE";
-  del.onclick=()=>removeSub(i);
-
-  item.append(info,del);
-  $("subList").appendChild(item);
- });
-
- $("count").textContent=subs.length;
+function applyPreset() {
+    AcousticApp.applyPreset();
 }
 
-function applyPreset(){
- const type=$("arrayType").value;
-
- if(type==="endfire"){
-  subs=[
-   {x:0,y:0,gain:0,delay:0,polarity:1},
-   {x:1,y:0,gain:0,delay:2.92,polarity:1},
-   {x:2,y:0,gain:0,delay:5.83,polarity:1}
-  ];
- }else if(type==="cardioid"){
-  const c=Number($("speed").value);
-  const f=Number($("frequency").value);
-  if(!Number.isFinite(c)||!Number.isFinite(f)||f<=0){
-   alert("Invalid frequency or sound speed.");
-   return;
-  }
-  const delay=1000/(2*f);
-  subs=[
-   {x:0,y:0,gain:0,delay:0,polarity:1},
-   {x:-0.1,y:0,gain:0,delay:delay,polarity:-1}
-  ];
- }else{
-  subs=[{x:0,y:0,gain:0,delay:0,polarity:1}];
- }
-
- render();
- calculate();
+function resetAll() {
+    AcousticApp.resetAll();
 }
 
-function pressureAt(x,y,f,c){
- const omega=2*Math.PI*f;
- let real=0,imag=0;
-
- subs.forEach(s=>{
-  const dx=x-s.x;
-  const dy=y-s.y;
-  const distance=Math.sqrt(dx*dx+dy*dy);
-
-  const safeDistance=Math.max(distance,0.5);
-  const amplitude=Math.pow(10,s.gain/20)/safeDistance;
-  const phase=-omega*safeDistance/c-
-              omega*s.delay/1000+
-              (s.polarity<0?Math.PI:0);
-
-  real+=amplitude*Math.cos(phase);
-  imag+=amplitude*Math.sin(phase);
- });
-
- return Math.sqrt(real*real+imag*imag);
+function exportData() {
+    AcousticApp.exportData();
 }
 
-function calculate(){
- const settings=getSettings();
- if(!settings)return;
-
- const {f,c,r}=settings;
- const canvas=$("heatmap");
- const ctx=canvas.getContext("2d");
-
- const w=canvas.width;
- const h=canvas.height;
- const maxY=15;
-
- const image=ctx.createImageData(w,h);
- const values=new Float32Array(w*h);
-
- let maximum=0;
-
- for(let py=0;py<h;py++){
-  for(let px=0;px<w;px++){
-   const x=(px/w)*r;
-   const y=((h/2-py)/h)*maxY;
-
-   const value=pressureAt(x,y,f,c);
-   values[py*w+px]=value;
-   if(value>maximum)maximum=value;
-  }
- }
-
- const reference=Math.max(maximum,1e-12);
-
- for(let i=0;i<values.length;i++){
-  const normalized=Math.min(1,values[i]/reference);
-  const level=Math.max(0,Math.min(1,
-    (20*Math.log10(Math.max(normalized,1e-6))+40)/40
-  ));
-
-  const p=i*4;
-
-  image.data[p]=Math.round(25+220*level);
-  image.data[p+1]=Math.round(15+80*level);
-  image.data[p+2]=Math.round(60+195*(1-level));
-  image.data[p+3]=255;
- }
-
- ctx.putImageData(image,0,0);
-
- const scale=w/r;
-
- ctx.strokeStyle="rgba(255,255,255,.35)";
- ctx.lineWidth=2;
-
- subs.forEach((s,i)=>{
-  const x=s.x*scale;
-  const y=h/2-s.y*scale;
-
-  ctx.beginPath();
-  ctx.arc(x,y,9,0,Math.PI*2);
-  ctx.fillStyle="#fff";
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.fillStyle="#fff";
-  ctx.font="bold 14px Arial";
-  ctx.fillText("S"+(i+1),x+12,y-10);
- });
-
- $("freqStat").textContent=f+" Hz";
- $("waveStat").textContent=(c/f).toFixed(2)+" m";
+function saveProject() {
+    AcousticApp.saveProject();
 }
 
-function resetAll(){
- subs=[{x:0,y:0,gain:0,delay:0,polarity:1}];
- $("frequency").value=65;
- $("speed").value=343;
- $("range").value=30;
- $("arrayType").value="custom";
- render();
- calculate();
+function loadProject() {
+    AcousticApp.loadProject();
 }
 
-function exportData(){
- const data={
-  application:"Live Media Acoustic Lab",
-  version:"0.1",
-  frequency:Number($("frequency").value),
-  soundSpeed:Number($("speed").value),
-  subwoofers:subs
- };
 
- const blob=new Blob([JSON.stringify(data,null,2)],
- {type:"application/json"});
+/* =========================================
+   APPLICATION START
+========================================= */
 
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="live-media-acoustic-project.json";
- a.click();
- URL.revokeObjectURL(url);
-}
+document.addEventListener("DOMContentLoaded", () => {
+    AcousticApp.render();
+    AcousticApp.calculate();
 
-function saveProject(){
- try{
-  localStorage.setItem("lmAcousticProject",
-   JSON.stringify({
-    frequency:$("frequency").value,
-    speed:$("speed").value,
-    range:$("range").value,
-    subs:subs
-   })
-  );
-  alert("Project saved in this browser.");
- }catch(e){
-  alert("Unable to save project.");
- }
-}
-
-function loadProject(){
- try{
-  const data=JSON.parse(
-   localStorage.getItem("lmAcousticProject")
-  );
-
-  if(!data||!Array.isArray(data.subs)||data.subs.length>16)
-   throw new Error("Invalid project");
-
-  $("frequency").value=data.frequency;
-  $("speed").value=data.speed;
-  $("range").value=data.range;
-  subs=data.subs;
-  render();
-  calculate();
- }catch(e){
-  alert("No valid saved project found.");
- }
-}
-
-["frequency","speed","range"].forEach(id=>{
- $(id).addEventListener("change",calculate);
+    ["frequency","speed","range"].forEach(id => {
+        $(id).addEventListener("change",() => {
+            AcousticApp.calculate();
+        });
+    });
 });
-
-render();
-calculate();
 </script>
 
 </body>
