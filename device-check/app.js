@@ -20,9 +20,11 @@ function setConnected(yes){
 async function connect(){
   try{
     await disconnect(false);
-    const constraints={channelCount:{ideal:2},sampleRate:{ideal:Number($('rate').value)},echoCancellation:false,noiseSuppression:false,autoGainControl:false};
+    const constraints={channelCount:{exact:2},sampleRate:{ideal:Number($('rate').value)},echoCancellation:false,noiseSuppression:false,autoGainControl:false};
     if($('device').value)constraints.deviceId={exact:$('device').value};
     stream=await navigator.mediaDevices.getUserMedia({audio:constraints});
+    const actualChannels=stream.getAudioTracks()[0].getSettings().channelCount;
+    if(actualChannels&&actualChannels<2)throw new Error('Scarlett input is being exposed as mono. Set the Windows recording format to 2-channel stereo.');
     ctx=new(window.AudioContext||window.webkitAudioContext)({sampleRate:Number($('rate').value)});
     await ctx.resume();
     source=ctx.createMediaStreamSource(stream);
