@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090e17">
 <title>Live Media Acoustic Analyzer — Subwoofer Delay</title>
-<link rel="stylesheet" href="style.css?v=20261208-delay1">
+<link rel="stylesheet" href="style.css?v=20261208-delay3">
 </head>
 <body>
 <header>
@@ -29,45 +29,20 @@
     </div>
     <p id="hint" class="hint">Mic → Scarlett Input 1. Mixer line-level reference → Input 2. Use the same broadband test signal for both Sub measurements.</p>
   </section>
-
   <section class="measure-panel">
     <div class="section-head"><div><h2>Subwoofer Delay Measurement</h2><p>Measure each sub separately from the same microphone position.</p></div><span class="live-dot" id="input-indicator">INPUT OFF</span></div>
     <div class="sub-grid">
-      <article class="sub-card">
-        <h3>SUB 1</h3>
-        <div class="delay" id="sub1-delay">— <small>ms</small></div>
-        <p id="sub1-note">Not measured</p>
-        <button id="measure1" disabled>Measure SUB 1</button>
-      </article>
-      <article class="sub-card">
-        <h3>SUB 2</h3>
-        <div class="delay" id="sub2-delay">— <small>ms</small></div>
-        <p id="sub2-note">Not measured</p>
-        <button id="measure2" disabled>Measure SUB 2</button>
-      </article>
+      <article class="sub-card"><h3>SUB 1</h3><div class="delay" id="sub1-delay">— <small>ms</small></div><p id="sub1-note">Not measured</p><button id="measure1" disabled>Measure SUB 1</button></article>
+      <article class="sub-card"><h3>SUB 2</h3><div class="delay" id="sub2-delay">— <small>ms</small></div><p id="sub2-note">Not measured</p><button id="measure2" disabled>Measure SUB 2</button></article>
     </div>
     <div class="progress-wrap"><div id="progress-bar"></div></div>
     <p id="progress">Connect the audio interface to begin.</p>
-    <div class="difference">
-      <span>DELAY DIFFERENCE</span>
-      <strong id="difference">— <small>ms</small></strong>
-      <p id="difference-note">Measure both subwoofers to compare arrival times.</p>
-    </div>
+    <div class="difference"><span>DELAY DIFFERENCE</span><strong id="difference">— <small>ms</small></strong><p id="difference-note">Measure both subs to compare repeat readings.</p></div>
     <button id="clear" class="clear-btn">Clear Measurements</button>
   </section>
-
-  <section class="instructions">
-    <h2>Measurement Method</h2>
-    <ol>
-      <li>Keep the measurement microphone in exactly the same position.</li>
-      <li>Connect the mic to Input 1 and a safe mixer line-level reference to Input 2.</li>
-      <li>Play the same broadband test signal. Measure SUB 1 alone, then SUB 2 alone.</li>
-      <li>Keep the same routing, gain and sample rate for both measurements.</li>
-    </ol>
-    <p class="warning">Never connect an amplifier speaker output directly to the Scarlett. This reading depends on a clean reference signal and correct two-channel input routing.</p>
-  </section>
+  <section class="instructions"><h2>Measurement Method</h2><ol><li>Keep the measurement microphone in exactly the same position.</li><li>Connect the mic to Input 1 and a safe mixer line-level reference to Input 2.</li><li>Play the same broadband test signal. Measure SUB 1 alone, then SUB 2 alone.</li><li>Keep the same routing, gain and sample rate for both measurements.</li></ol><p class="warning">Never connect an amplifier speaker output directly to the Scarlett. This reading depends on a clean reference signal and correct two-channel input routing.</p></section>
   <footer>Audio is analyzed locally in this browser. No audio is uploaded. Delay is estimated by cross-correlation between the electrical reference and microphone signal.</footer>
 </main>
-<script src="app.js?v=20261208-delay2"></script>
+<script src="app.js?v=20261208-delay3"></script>
 </body>
 </html>
